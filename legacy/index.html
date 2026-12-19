@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Connect</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2033;--mute:#5b6280;--pri:#4f46e5;--acc:#0d9488;--line:#d5d9e8;--warn:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141f;--card:#1c2030;--ink:#eef0fa;--mute:#a4abc8;--pri:#8b85ff;--acc:#2dd4bf;--line:#363b5a;--warn:#fbbf24}}
+:root[data-theme="dark"]{--bg:#12141f;--card:#1c2030;--ink:#eef0fa;--mute:#a4abc8;--pri:#8b85ff;--acc:#2dd4bf;--line:#363b5a;--warn:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--pri);font-size:1.15rem}nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:.95rem;transition:background .2s}
+nav a:hover,nav a.on{background:var(--pri);color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.room:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 60px;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{r:2;opacity:.9}100%{r:7;opacity:0}}
+.hero{background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;border-radius:20px;padding:34px 24px;margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.6rem)}.hero p{margin:0 0 16px;max-width:560px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.12)}.card h3{margin:0 0 6px}
+.mute{color:var(--mute);font-size:.92rem}.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--line);margin-bottom:6px}
+.sample{background:#fde68a;color:#5b3a00}
+button,.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,filter .2s}
+button:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}button.sec{background:var(--line);color:var(--ink)}button.del{background:#c0392b}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin:4px 0 10px}
+label{font-size:.88rem;font-weight:600}h2{margin:6px 0 12px}
+.banner{background:var(--card);border-left:4px solid var(--warn);padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:.92rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}
+.plan{width:100%;height:min(62vh,520px);border:1px solid var(--line);border-radius:16px;background:var(--card);touch-action:none;cursor:grab;display:block}
+.room{cursor:pointer}.room rect{fill:var(--card);stroke:var(--ink);stroke-width:.45;transition:fill .2s}.room:hover rect{fill:var(--line)}
+.room.cur rect{fill:var(--acc);stroke:var(--acc)}.room.dst rect{fill:var(--pri);stroke:var(--pri)}.room.cur text,.room.dst text{fill:#fff}
+.room.t-water rect{fill:#bfe3ff}.room.t-openarea rect{fill:var(--bg);stroke-dasharray:1 .6}.room.t-lift rect{fill:#fde68a}.room.t-stairs rect{fill:#fdba74}.room.t-lift text,.room.t-stairs text{fill:#1c2033}.bgr{fill:var(--line);opacity:.6}.lbl{font-size:2.4px;font-weight:700;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:.7px}
+.room text{font-size:2.1px;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.pulse{fill:var(--acc);animation:pulse 1.8s ease-out infinite}
+.route{fill:none;stroke:var(--pri);stroke-width:.9;stroke-dasharray:2 1.2;stroke-linecap:round}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{background:var(--line);color:var(--ink)}.tabs button.on{background:var(--pri);color:#fff}
+.hit{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);margin:4px 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:9}
+.qrbox{background:#fff;padding:10px;display:inline-block;border-radius:12px}
+#sheet{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,.noprint,.banner{display:none!important}body.pa main{display:none}body.pa #sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.pq{border:1px solid #000;padding:10px;text-align:center;color:#000;break-inside:avoid}}
+</style></head><body>
+<header><span class="logo">📍 Campus Connect</span><nav id="nav" aria-label="Main"></nav></header>
+<main id="app" tabindex="-1">Loading…</main><div id="sheet"></div>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MAP_TAG='<span class="tag sample">DRAFT from a rough sketch – verify before use</span>';
+const SAMPLE_TAG='<span class="tag sample">SAMPLE – replace with verified data</span>';
+const R=(id,name,x,y,w,h,type="Room")=>({id,floorId:"f0",name,type,x,y,w,h,info:"Position approximate, taken from a hand-drawn sketch. Verify before use.",_s:1});
+const DEF={
+buildings:[{id:"b1",name:"College building (name to be confirmed)",desc:"Ground floor drawn from a rough hand sketch."}],
+floors:[{id:"f0",buildingId:"b1",name:"Ground Floor",order:0,w:100,h:108,bg:[{x:15.8,y:14.2,w:2.4,h:26.5},{x:13.8,y:40.5,w:2.8,h:52.5},{x:15.8,y:9.5,w:28,h:4.7},{x:16.6,y:40.7,w:71.3,h:3.3},{x:87.9,y:32.6,w:4.2,h:60.4},{x:13.8,y:92.6,w:63,h:6.4},{x:73.7,y:82.6,w:2.6,h:21},{x:26.3,y:82,w:3.4,h:17},{x:18.2,y:32.6,w:69,h:8.6},{x:20.4,y:98.9,w:53.4,h:5.2},{x:29.7,y:81.5,w:44,h:11}]}],
+rooms:[R("quad","Quadrangle",17,44,71,39,"Open area"),R("pond","Pond",29,14.5,52,16.5,"Water"),
+R("r3","Room 3",16,5.3,11,4.2),R("r2","Room 2",27,5.3,9.5,4.2),R("r1","Room 1",36.5,5.3,7.4,9),
+R("r4","Room 4",7.4,5.3,8.4,9.7),R("r5","Room 5",7.4,15,8.4,9.2),R("r7","Room 7",7.4,24.2,8.4,8.7),R("r12","Room 12",7.4,32.9,8.4,7.4),R("r13","Room 13",7.4,40.3,6.4,8.9),R("r14","Room 14",7.4,49.2,6.4,10.5),R("r15","Room 15",7.4,59.7,6.4,9),R("r16","Room 16",7.4,68.7,6.4,8.7),R("r17","Room 17",7.4,77.4,6.4,6.8),R("r18","Room 18",7.4,84.2,6.4,8.4),
+R("r8","Room 8",18.2,25,7.4,7.9),R("r11","Room 11",18.2,33,11.3,7.6),
+R("wl-g","Girls washroom L",32,32.6,10,3,"Washroom"),R("wl-b","Boys washroom L",32,38,10,3.2,"Washroom"),R("wr-g","Girls washroom R",66.6,32.6,7.6,2.9,"Washroom"),R("wr-b","Boys washroom R",66.6,38.2,7.6,3.4,"Washroom"),
+R("r42","Room 42",76.8,32.6,10,9.2),R("r41","Room 41",86.8,33,9,7),R("r40","Room 40",92,40,7.5,6),R("r39","Room 39",92,46,7.5,7),R("r38","Room 38",92,53,7.5,13),R("r37","Room 37",92,66,7.5,5),R("r36","Room 36",92,71,7.5,9),R("r35","Room 35",92,80,7.5,7),R("r34","Room 34",92,87,7.5,6),
+R("r33","Room 33",84.2,90.8,7.8,6),R("r32","Room 32",76.3,85.8,7.9,11),R("r26","Room 26",64.5,86,9.2,4),R("office","Office",41,84.2,23,5.3,"Office"),R("r21","Room 21",29.7,82.1,11,3.4),R("r22","Room 22",29.7,85.5,11,3.9),
+R("r19","Room 19",13.8,87.9,6,4.7),R("r20","Room 20",19.7,85.3,6.6,7.4),R("r23","Room 23",20.4,99,6.2,4.4),R("r24","Room 24",29.7,99,7.4,4.5),R("r25","Room 25",36.3,96.4,6.3,2.6),R("r27","Room 27",65.8,99,7.9,3.7),
+R("entrance","Main Entrance",46.3,99,10.5,4.7,"Entrance"),R("ganesh","Ganesh Murti",57.6,96.4,2.9,2.6,"Landmark"),
+R("lift-bl","Lift (bottom left)",42.6,89.7,3.7,2.9,"Lift"),R("lift-br","Lift (bottom right)",57.4,90,3.4,2.9,"Lift"),R("stairs-bl","Stairs (near Room 23)",23.4,96,3.2,3,"Stairs"),R("stairs-br","Stairs (bottom right)",76.6,97.1,2.6,2.6,"Stairs"),
+R("stage","Stage",76,57.1,8.7,12.4,"Facility"),R("lift-r","Lift (right)",85,59.5,3,3,"Lift"),R("stairs-r","Stairs (right)",85,65,3,4,"Stairs"),R("lift-l","Lift (left)",16.8,57.1,3.2,2.6,"Lift"),R("stairs-l","Stairs (left)",16.8,62.9,3.7,5.3,"Stairs")],
+links:[],
+offices:[{id:"admin-office",name:"Administrative Office",purpose:"Sample entry. Describe what this office handles.",location:"To be added",contact:"To be added by college",issue:"General queries"},{id:"exam-cell",name:"Examination Section",purpose:"Sample entry. Describe what this office handles.",location:"To be added",contact:"To be added by college",issue:"Exam and result issues"}],
+resources:[{id:"nptel",title:"NPTEL",category:"Online courses",url:"https://nptel.ac.in",desc:"Official free engineering and science courses."},{id:"swayam",title:"SWAYAM",category:"Online courses",url:"https://swayam.gov.in",desc:"Government of India platform for online courses."},{id:"ndli",title:"National Digital Library of India",category:"Library",url:"https://ndl.iitkgp.ac.in",desc:"Official digital library of educational content."}],
+events:[{id:"test-notice",title:"[TEST] Library orientation for first-year students",date:"2026-12-05",place:"Quadrangle (test notice, not real)",desc:"This is a made-up notice for testing the Events page and the homepage. Delete it from the Admin tab before the real launch.",link:""},{id:"sample-event",title:"Sample announcement",date:"2026-12-01",place:"To be added",desc:"Sample entry. Admins can publish real notices from the Admin tab.",link:""}]};
+const FIELDS={
+buildings:[["name","Building name"],["desc","Description","t"]],
+floors:[["buildingId","Building","r:buildings"],["name","Floor name (e.g. Second Floor)"],["order","Order (0 = ground)","n"],["w","Plan width (units, default 100)","n"],["h","Plan height (units, default 60)","n"]],
+rooms:[["floorId","Building and floor","r:floors"],["name","Room / facility name"],["type","Type (Classroom, Laboratory, Office, Stairs…)"],["info","Information","t"],["x","Left (x)","n"],["y","Top (y)","n"],["w","Width","n"],["h","Height","n"]],
+links:[["a","Connected location A","r:rooms"],["b","Connected location B","r:rooms"]],
+offices:[["name","Office name"],["purpose","Purpose / responsibilities","t"],["location","Location"],["contact","Approved contact info"],["issue","Report here for (issue type)"]],
+resources:[["title","Title"],["category","Category"],["url","Official link (https://…)"],["desc","Description","t"]],
+events:[["title","Title"],["date","Date","d"],["place","Place"],["desc","Description","t"],["link","Link (optional)"]]};
+const MAPC=["buildings","floors","rooms","links"],live={};
+let DB=null,ADMIN=false,dl=null,edit=null,aCol="rooms",cur=null,dest=null,info=null,selB=null,selF=null,bad=false,Z={s:1,x:0,y:0};
+const L=c=>live[c]||[],sampleMap=()=>!L("rooms").length;
+const M=c=>MAPC.includes(c)?(sampleMap()?DEF[c]:L(c)):(L(c).length?L(c):DEF[c]);
+const fl=id=>M("floors").find(f=>f.id===id),bl=id=>M("buildings").find(b=>b.id===id),rm=id=>M("rooms").find(r=>r.id===id);
+const flab=f=>f?`${bl(f.buildingId)?.name||"?"} – ${f.name}`:"?";
+const lab=(c,r)=>c==="links"?`${rm(r.a)?.name||r.a} ↔ ${rm(r.b)?.name||r.b}`:c==="floors"?flab(r):(r.name||r.title);
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)};
+const TABS=[["home","Home"],["map","Map"],["offices","Offices & Help"],["resources","Resources"],["events","Events"]];
+const route0=()=>{const h=location.hash.slice(1)||"home";const i=h.indexOf("-");return i<0?[h,""]:[h.slice(0,i),h.slice(i+1)]};
+const ctr=r=>[+r.x+ +r.w/2,+r.y+ +r.h/2];
+function applyHash(){const [v,id]=route0();if(v==="r"){const r=rm(id);bad=!r;if(r&&cur!==r.id){cur=r.id;dest=null;info=r.id;selF=r.floorId;selB=fl(r.floorId)?.buildingId;Z={s:1,x:0,y:0};focusView()}}}
+function ensureSel(){const F=M("floors");if(!fl(selF)){const b=M("buildings")[0];selB=b?.id;selF=F.filter(f=>f.buildingId===selB).sort((a,b)=>a.order-b.order)[0]?.id}}
+function focusView(){const f=fl(selF);if(!f)return;const W=f.w||100,H=f.h||60,P=[];[cur,dest].forEach(id=>{const r=rm(id);if(r&&r.floorId===f.id)P.push(ctr(r))});if(!P.length){Z={s:1,x:0,y:0};return}const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const sc=Math.max(1,Math.min(4,Math.min(W/Math.max(x1-x0+30,30),H/Math.max(y1-y0+30,30))));Z={s:sc,x:(x0+x1)/2-W/sc/2,y:(y0+y1)/2-H/sc/2}}
+function setMe(id){const r=rm(id);if(!r)return;cur=id;info=id;selF=r.floorId;selB=fl(r.floorId)?.buildingId;focusView();show()}
+function show(){render();const p=document.getElementById("plan");if(p)p.scrollIntoView({behavior:"smooth",block:"center"})}
+const keep=id=>{const i=document.getElementById(id);i.focus();const n=i.value.length;i.setSelectionRange(n,n)};
+function path(a,b){const R2=M("rooms"),E=M("links"),adj={};E.forEach(e=>{(adj[e.a]=adj[e.a]||[]).push(e.b);(adj[e.b]=adj[e.b]||[]).push(e.a)});
+const d={[a]:0},p={},seen={};while(true){let u=null;for(const k in d)if(!seen[k]&&(u===null||d[k]<d[u]))u=k;if(u===null)return null;if(u===b)break;seen[u]=1;const ru=rm(u);for(const n of adj[u]||[]){const rn=rm(n);if(!rn||!ru)continue;const w=ru.floorId===rn.floorId?Math.hypot(...ctr(ru).map((v,i)=>v-ctr(rn)[i])):15;if(d[n]===undefined||d[u]+w<d[n]){d[n]=d[u]+w;p[n]=u}}}
+const out=[b];while(out[0]!==a)out.unshift(p[out[0]]);return out}
+const vb=()=>{const f=fl(selF)||{};const W=f.w||100,H=f.h||60,w=W/Z.s,h=H/Z.s;Z.x=Math.max(0,Math.min(Z.x,W-w));Z.y=Math.max(0,Math.min(Z.y,H-h));return`${Z.x} ${Z.y} ${w} ${h}`};
+function planSVG(f,o={}){if(!f)return"<p class='mute'>No floor selected.</p>";const rs=M("rooms").filter(r=>r.floorId===f.id);const rt=o.route||[];
+const pts=[];rt.forEach(id=>{const r=rm(id);if(r&&r.floorId===f.id)pts.push(ctr(r))});
+return `<svg class="plan" id="${o.pick?"pick":"plan"}" viewBox="${o.pick?`0 0 ${f.w||100} ${f.h||60}`:vb()}" role="img" aria-label="Floor plan: ${esc(f.name)}"><rect x="0" y="0" width="${f.w||100}" height="${f.h||60}" fill="none" stroke="var(--line)" stroke-width=".5"/>${(f.bg||(DEF.floors.find(x=>x.id===f.id)||{}).bg||[]).map(b=>`<rect class="bgr" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`).join("")}${rs.map(r=>`<g class="room t-${String(r.type).toLowerCase().replace(/[^a-z]/g,"")} ${r.id===cur?"cur":""} ${r.id===dest?"dst":""}" tabindex="0" role="button" aria-label="${esc(r.name)}" data-id="${esc(r.id)}"><rect x="${+r.x}" y="${+r.y}" width="${+r.w}" height="${+r.h}" rx="1"/><text x="${ctr(r)[0]}" y="${ctr(r)[1]+.8}">${esc(r.name)}</text></g>`).join("")}${pts.length>1?`<polyline class="route" points="${pts.map(p=>p.join(",")).join(" ")}"/>`:""}${cur&&rm(cur)?.floorId===f.id?`<circle class="pulse" cx="${ctr(rm(cur))[0]}" cy="${ctr(rm(cur))[1]}" r="2"/><circle cx="${ctr(rm(cur))[0]}" cy="${ctr(rm(cur))[1]}" r="1.5" fill="#e11d48" stroke="#fff" stroke-width=".4"/><text class="lbl" x="${ctr(rm(cur))[0]}" y="${ctr(rm(cur))[1]-3.4}">You are here</text>`:""}${dest&&!o.pick&&rm(dest)?.floorId===f.id?`<circle cx="${ctr(rm(dest))[0]}" cy="${ctr(rm(dest))[1]}" r="1.6" fill="#7c3aed" stroke="#fff" stroke-width=".4"/><text class="lbl" x="${ctr(rm(dest))[0]}" y="${ctr(rm(dest))[1]-3.4}">Destination</text>`:""}</svg>`}
+function mapHTML(){ensureSel();const f=fl(selF);const B=M("buildings"),F=M("floors").filter(x=>x.buildingId===selB).sort((a,b)=>a.order-b.order);let rt=null,msg="";
+if(cur&&dest){rt=path(cur,dest);msg=rt?`Route: ${rt.map(i=>rm(i)?.name).join(" → ")}. Floors with steps are marked with a dashed line.`:"No walking route is recorded between these two locations yet, so only the destination is shown. An administrator can add connections in the Admin tab."}else if(dest&&!cur)msg="Scan a QR code near you to get a route. The destination is shown on the map.";
+const q=(window._dq||"").toLowerCase();const hits=q?M("rooms").filter(r=>(r.name+" "+r.type).toLowerCase().includes(q)).slice(0,8):[];const ir=rm(info);
+return `<h2>Indoor map</h2>${bad?'<div class="banner">This QR code’s location was not found. Please tell an administrator.</div>':""}<div class="banner" style="border-color:var(--acc)">${cur?`📍 You are at <b>${esc(rm(cur)?.name)}</b> (${esc(flab(fl(rm(cur)?.floorId)))}).`:"Scan a QR code near you, or choose where you are:"}<select id="me" aria-label="My location" style="margin-top:8px"><option value="">${cur?"Change my location…":"Choose my location…"}</option>${M("rooms").filter(r=>r.type!=="Open area"&&r.type!=="Water").map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select></div>${sampleMap()?MAP_TAG:""}
+<input id="dq" type="search" placeholder="Search a destination on any floor…" value="${esc(window._dq||"")}" aria-label="Search destination">${hits.map(r=>`<button class="hit" data-go="${esc(r.id)}">${esc(r.name)} <span class="mute">· ${esc(flab(fl(r.floorId)))}</span></button>`).join("")}
+<div class="row"><label for="bs">Building</label><select id="bs" style="width:auto">${B.map(b=>`<option value="${esc(b.id)}" ${b.id===selB?"selected":""}>${esc(b.name)}</option>`).join("")}</select></div>
+<div class="tabs" role="tablist">${F.map(x=>`<button role="tab" data-fl="${esc(x.id)}" class="${x.id===selF?"on":""}">${esc(x.name)}</button>`).join("")}</div>
+<div class="row" style="margin-bottom:6px"><button class="sec" id="zi" aria-label="Zoom in">＋</button><button class="sec" id="zo" aria-label="Zoom out">－</button><button class="sec" id="zr">Reset view</button><span class="mute">Drag to pan, scroll or use buttons to zoom</span></div>
+${planSVG(f,{route:rt})}${msg?`<p class="banner" style="margin-top:10px">${esc(msg)}</p>`:""}
+${ir?`<div class="card" style="margin-top:12px"><span class="tag">${esc(ir.type)}</span><h3>${esc(ir.name)}</h3><p>${esc(ir.info)}</p><p class="mute">${esc(flab(fl(ir.floorId)))}${ir.id===cur?" · You are here":""}</p>${ir.id!==cur?`<div class="row"><button data-go="${esc(ir.id)}">Show on map / go here</button><button class="sec" data-me="${esc(ir.id)}">I’m here</button></div>`:""}</div>`:""}`}
+const evCard=e=>`<div class="card"><span class="tag">${esc(e.date)}</span><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p><p class="mute">${esc(e.place)}</p>${/^https?:\/\//.test(e.link||"")?`<a href="${esc(e.link)}" target="_blank" rel="noopener">More info ↗</a>`:""}</div>`;
+function render(){const [v]=route0();const tabs=TABS.concat(ADMIN?[["admin","Admin"]]:[]);
+document.getElementById("nav").innerHTML=tabs.map(t=>`<a href="#${t[0]}" class="${t[0]===v||(v==="r"&&t[0]==="map")?"on":""}">${t[1]}</a>`).join("");let h="";
+if(!DB)h+=`<div class="banner">Showing built-in sample data. Sign in to claude.ai to see live college data.</div>`;
+const smp=c=>!L(c).length;
+if(v==="home"){const ev=[...M("events")].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3);
+h+=`<section class="hero"><h1>Find your way indoors</h1><p>Scan the Campus Connect QR code near you to see exactly where you are on the floor plan and find any room, lab or office.</p><div class="row"><a class="btn" style="background:#fff;color:#4f46e5" href="#map">Open the map</a><a class="btn" style="background:rgba(255,255,255,.2)" href="#offices">Who do I contact?</a></div></section>
+<h2>Quick links</h2><div class="grid">${[["map","🗺️ Indoor map","Buildings, floors and rooms"],["offices","🏢 Offices & help","Where to report problems"],["resources","📚 Resources","Official learning links"],["events","📣 Events","Latest notices"]].map(q=>`<a class="card" href="#${q[0]}" style="text-decoration:none;color:inherit"><h3>${q[1]}</h3><span class="mute">${q[2]}</span></a>`).join("")}</div><h2 style="margin-top:24px">Latest notices</h2><div class="grid">${ev.map(evCard).join("")}</div>`}
+if(v==="map"||v==="r")h+=mapHTML();
+if(v==="offices"){const q=(window._oq||"").toLowerCase();const O=M("offices").filter(o=>JSON.stringify(o).toLowerCase().includes(q));h+=`<h2>Offices & student help</h2><input id="oq" type="search" placeholder="Search offices or issues, e.g. exam…" value="${esc(window._oq||"")}" aria-label="Search offices">${smp("offices")?SAMPLE_TAG:""}<div class="grid">${O.map(o=>`<div class="card"><h3>${esc(o.name)}</h3><p>${esc(o.purpose)}</p><p class="mute"><b>Report here for:</b> ${esc(o.issue)}<br><b>Location:</b> ${esc(o.location)}<br><b>Contact:</b> ${esc(o.contact)}</p></div>`).join("")||'<p class="mute">No matching offices.</p>'}</div>`}
+if(v==="resources"){const Rs=M("resources"),cats=[...new Set(Rs.map(r=>r.category))],q=(window._rq||"").toLowerCase(),c=window._rc||"";const F=Rs.filter(r=>(!c||r.category===c)&&JSON.stringify(r).toLowerCase().includes(q));
+h+=`<h2>Educational resources</h2><div class="row"><input id="rq" type="search" placeholder="Search resources…" value="${esc(window._rq||"")}" style="max-width:320px" aria-label="Search resources"><select id="rc" style="max-width:220px" aria-label="Category"><option value="">All categories</option>${cats.map(x=>`<option ${x===c?"selected":""}>${esc(x)}</option>`).join("")}</select></div><div class="grid">${F.map(r=>`<div class="card"><span class="tag">${esc(r.category)}</span><h3>${esc(r.title)}</h3><p class="mute">${esc(r.desc)}</p>${/^https?:\/\//.test(r.url)?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Open ↗</a>`:""}</div>`).join("")||'<p class="mute">Nothing found.</p>'}</div>`}
+if(v==="events"){const ev=[...M("events")].sort((a,b)=>String(b.date).localeCompare(String(a.date)));h+=`<h2>Events & announcements</h2><div class="grid">${ev.map(evCard).join("")||'<p class="mute">No announcements yet.</p>'}</div>`}
+if(v==="admin")h+=ADMIN?adminHTML():`<p>Admin access is limited to the page owner and approved editors.</p>`;
+document.getElementById("app").innerHTML=h;wire(v)}
+function opts(c,sel){return L(c).map(r=>`<option value="${esc(r.id)}" ${r.id===sel?"selected":""}>${esc(c==="rooms"?`${r.name} (${flab(L("floors").find(f=>f.id===r.floorId))})`:c==="floors"?`${L("buildings").find(b=>b.id===r.buildingId)?.name||"?"} – ${r.name}`:r.name)}</option>`).join("")}
+function adminHTML(){const rows=L(aCol),f=FIELDS[aCol],e=edit&&edit.col===aCol?edit.row:{};
+return `<h2>Admin dashboard</h2><div class="banner">Changes are saved to the database and appear on the public site straight away. Add things in this order: building → floor → rooms → connections.</div>
+<div class="row noprint"><label for="ac">Manage:</label><select id="ac" style="max-width:220px">${Object.keys(FIELDS).map(c=>`<option ${c===aCol?"selected":""}>${c}</option>`).join("")}</select><button class="sec" id="seed">Load sample data into database</button></div>
+<div class="grid" style="margin:12px 0"><div class="card"><h3>${edit&&edit.col===aCol?"Edit":"Add"} ${aCol} entry</h3><div id="form">${f.map(x=>x[2]&&x[2].startsWith("r:")?`<label>${x[1]}<select data-k="${x[0]}"><option value="">Choose…</option>${opts(x[2].slice(2),e[x[0]])}</select></label>`:`<label>${x[1]}${x[2]==="t"?`<textarea rows="3" data-k="${x[0]}">${esc(e[x[0]])}</textarea>`:`<input data-k="${x[0]}" type="${x[2]==="n"?"number":x[2]==="d"?"date":"text"}" step="any" value="${esc(e[x[0]])}">`}</label>`).join("")}</div>${aCol==="rooms"?`<p class="mute">Click the plan to set the room’s top-left corner.</p><div id="pickbox"></div>`:""}<div class="row"><button id="save">Save</button>${edit?'<button class="sec" id="cancel">Cancel</button>':""}</div></div>
+<div class="card"><h3>Existing ${aCol} (${rows.length})</h3>${rows.map(r=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(lab(aCol,r))}</span><span><button class="sec" data-ed="${esc(r.id)}">Edit</button> <button class="del" data-rm="${esc(r.id)}">Delete</button></span></div>`).join("")||'<p class="mute">Empty. Add an entry or load the sample data.</p>'}</div></div>
+<h2>QR codes for locations</h2><div class="card"><label>Website address (use your final published link)<input id="base" value="${esc(window._base||location.href.split("#")[0])}"></label><label>Location<select id="qt">${M("rooms").map(r=>`<option value="${esc(r.id)}">${esc(r.name)} (${esc(flab(fl(r.floorId)))})</option>`).join("")}</select></label><div id="qr"></div><p class="mute" id="qu"></p><p class="mute">Each QR holds the room’s permanent ID, so editing the room’s details never breaks a printed code. To “regenerate”, download it again.</p><div class="row noprint"><button id="dsvg">Download SVG</button><button id="dpng">Download PNG</button><button class="sec" onclick="window.print()">Print</button><button class="sec" id="pall">Print all QR codes</button></div></div>`}
+function qrSVG(u){const q=qrcode(0,"M");q.addData(u);q.make();return q.createSvgTag({cellSize:8,margin:3,scalable:true})}
+const qrURL=id=>(window._base||location.href.split("#")[0])+"#r-"+id;
+function makeQR(){const b=document.getElementById("base").value.trim();window._base=b;const id=document.getElementById("qt").value;if(!id)return;window._svg=qrSVG(qrURL(id));document.getElementById("qr").innerHTML=`<div class="qrbox" style="width:220px">${window._svg}</div>`;document.getElementById("qu").textContent=qrURL(id)}
+async function save(n,d){if(!dl)return toast("Downloads unavailable here");try{await dl.save({filename:n,data:d})}catch(e){toast("Download cancelled")}}
+function wire(v){const $=s=>document.getElementById(s),all=s=>document.querySelectorAll(s);
+if($("plan")){const p=$("plan");let dr=null,mv=0;p.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY};mv=0;p.setPointerCapture(e.pointerId)};
+p.onpointermove=e=>{if(!dr)return;const r=p.getBoundingClientRect(),f=fl(selF)||{},k=(f.w||100)/Z.s/r.width;mv+=Math.abs(e.clientX-dr.x)+Math.abs(e.clientY-dr.y);Z.x-=(e.clientX-dr.x)*k;Z.y-=(e.clientY-dr.y)*k;dr={x:e.clientX,y:e.clientY};p.setAttribute("viewBox",vb())};
+p.onpointerup=()=>{dr=null};p.onwheel=e=>{e.preventDefault();Z.s=Math.max(1,Math.min(6,Z.s*(e.deltaY<0?1.15:.87)));p.setAttribute("viewBox",vb())};
+all(".room").forEach(g=>{const f=()=>{if(mv>6)return;info=g.dataset.id;render()};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+const zz=k=>{Z.s=Math.max(1,Math.min(6,Z.s*k));p.setAttribute("viewBox",vb())};$("zi").onclick=()=>zz(1.4);$("zo").onclick=()=>zz(.7);$("zr").onclick=()=>{Z={s:1,x:0,y:0};p.setAttribute("viewBox",vb())}}
+if($("dq"))$("dq").oninput=e=>{window._dq=e.target.value;render();keep("dq")};
+if($("bs"))$("bs").onchange=e=>{selB=e.target.value;selF=M("floors").filter(f=>f.buildingId===selB).sort((a,b)=>a.order-b.order)[0]?.id;Z={s:1,x:0,y:0};render()};
+all("[data-fl]").forEach(b=>b.onclick=()=>{selF=b.dataset.fl;Z={s:1,x:0,y:0};render()});
+all("[data-go]").forEach(b=>b.onclick=()=>{const r=rm(b.dataset.go);if(!r)return;dest=r.id;info=r.id;selF=r.floorId;selB=fl(r.floorId)?.buildingId;window._dq="";focusView();show()});all("[data-me]").forEach(b=>b.onclick=()=>setMe(b.dataset.me));if($("me"))$("me").onchange=e=>{if(e.target.value)setMe(e.target.value)};
+if($("oq"))$("oq").oninput=e=>{window._oq=e.target.value;render();keep("oq")};
+if($("rq"))$("rq").oninput=e=>{window._rq=e.target.value;render();keep("rq")};
+if($("rc"))$("rc").onchange=e=>{window._rc=e.target.value;render()};
+if(v!=="admin")return;
+$("ac").onchange=e=>{aCol=e.target.value;edit=null;render()};
+const drawPick=()=>{const s=document.querySelector('[data-k="floorId"]');if(!s||!$("pickbox"))return;const f=L("floors").find(x=>x.id===s.value);$("pickbox").innerHTML=f?planSVG(f,{pick:1}):'<p class="mute">Choose a floor to see its plan.</p>';const sv=$("pick");if(sv){sv.style.cursor="crosshair";sv.onclick=e=>{const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const c=pt.matrixTransform(sv.getScreenCTM().inverse());document.querySelector('[data-k="x"]').value=Math.round(c.x);document.querySelector('[data-k="y"]').value=Math.round(c.y)}}};
+if(aCol==="rooms"){drawPick();document.querySelector('[data-k="floorId"]').onchange=drawPick}
+$("save").onclick=async()=>{if(!DB)return toast("Database unavailable");const d={};all("#form [data-k]").forEach(i=>d[i.dataset.k]=i.type==="number"?(i.value===""?"":+i.value):i.value.trim());
+if(!(d.name||d.title||aCol==="links"))return toast("Please enter a name or title");
+if(d.url&&!/^https?:\/\//.test(d.url))return toast("Link must start with https://");
+if(aCol==="rooms"){if(!d.floorId)return toast("Choose a floor first");if(d.x===""||d.y==="")return toast("Click the plan or enter x and y");d.w=d.w===""?10:d.w;d.h=d.h===""?10:d.h}
+if(aCol==="floors"&&!d.buildingId)return toast("Choose a building first");
+if(aCol==="links"&&(!d.a||!d.b||d.a===d.b))return toast("Choose two different locations");
+try{const c=DB.collection(aCol);if(edit&&edit.col===aCol)await c.doc(edit.row.id).set(d);else await c.add(d);edit=null;toast("Saved ✓")}catch(e){toast("Error: "+(e.message||"could not save"))}};
+if($("cancel"))$("cancel").onclick=()=>{edit=null;render()};
+all("[data-ed]").forEach(b=>b.onclick=()=>{edit={col:aCol,row:L(aCol).find(r=>r.id===b.dataset.ed)};render()});
+all("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this entry permanently? Printed QR codes for a deleted room will stop working."))return;try{await DB.collection(aCol).doc(b.dataset.rm).delete();toast("Deleted")}catch(e){toast("Error: "+e.message)}});
+$("seed").onclick=async()=>{if(!DB)return;if(!confirm("Add the sample entries for "+aCol+"?"))return;try{for(const r of DEF[aCol]){const {id,_s,...d}=r;await DB.collection(aCol).doc(id).set(d)}toast("Sample data added")}catch(e){toast("Error: "+e.message)}};
+$("base").oninput=makeQR;$("qt").onchange=makeQR;makeQR();
+$("dsvg").onclick=()=>save("qr-"+$("qt").value+".svg",new Blob([window._svg],{type:"image/svg+xml"}));
+$("dpng").onclick=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=800;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,800,800);x.drawImage(im,0,0,800,800);c.toBlob(b=>save("qr-"+$("qt").value+".png",b))};im.src=URL.createObjectURL(new Blob([window._svg],{type:"image/svg+xml"}))};
+$("pall").onclick=()=>{$("sheet").innerHTML=M("rooms").map(r=>`<div class="pq"><div style="width:180px;margin:auto">${qrSVG(qrURL(r.id))}</div><b>${esc(r.name)}</b><br>${esc(flab(fl(r.floorId)))}</div>`).join("");document.body.classList.add("pa");window.print();setTimeout(()=>document.body.classList.remove("pa"),500)}}
+window.addEventListener("hashchange",()=>{applyHash();render();window.scrollTo({top:0})});
+applyHash();render();
+(async()=>{try{const u=await claude.use("user");ADMIN=u?await u.canEdit():false}catch(e){}
+try{dl=await claude.use("downloads")}catch(e){}
+try{DB=await claude.use("db")}catch(e){}
+if(DB)Object.keys(FIELDS).forEach(c=>DB.collection(c).onSnapshot(s=>{live[c]=s.docs.map(d=>({id:d.id,...d.data()}));if(c==="rooms")applyHash();if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()},()=>{}));
+render()})();
+</script></body></html>

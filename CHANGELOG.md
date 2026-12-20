@@ -15,3 +15,8 @@
 
 ## 0.4.0
 - Security hardening (private admin check, split admin policies). Added DEPLOY.md.
+
+## 0.5.0 (branch ground-floor-map-redesign)
+- Ground floor redrawn from the sketch: src/map/ground.js (geometry) + src/map/FloorPlan.jsx (renderer). Names, info and QR codes still come from the database; no database changes.
+- Layers: corridors (approx.), quadrangle with full-height vs low (~5 ft) walls and four corner openings, ventilation shafts, lifts, stairs, washrooms, stage, entrance hall, Ganesh idol, pond. Unlabelled spaces shown grey "?".
+- Tap a room: zooms to it and opens its info. "Full floor view" button. Map key added.

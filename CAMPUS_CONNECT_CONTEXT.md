@@ -7,3 +7,4 @@
 - Data: src/data.js is the demo fallback; src/supabase.js hydrate() overwrites it from the database when .env is set. QR codes: table qr_codes (code -> location), resolved in resolveQr().
 - Admin = row in profiles with is_admin; set manually in SQL. Frontend uses anon key only.
 - Floors 1-4 are placeholders until plans arrive.
+- Ground-floor shape lives in src/map/ground.js (sketch pixels -> units), keyed by location id; database supplies names/info/QR.

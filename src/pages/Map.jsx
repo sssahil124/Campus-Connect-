@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import data from "../data.js";
 import { resolveQr } from "../supabase.js";
+import FloorPlan from "../map/FloorPlan.jsx";
+import { ground, shapeOf } from "../map/ground.js";
 import { room, centre, findPath } from "../route.js";
 
 const reset = { s: 1, x: 0, y: 0 };
@@ -18,7 +20,8 @@ export default function Map() {
   const [view, setView] = useState(reset);
   const [fid, setFid] = useState(data.floors[0].id);
   const [bad, setBad] = useState(false);
-  const floor = data.floors.find((f) => f.id === fid) || data.floors[0];
+  const floor0 = data.floors.find((f) => f.id === fid) || data.floors[0];
+  const floor = fid === "f0" ? { ...floor0, w: ground.w, h: ground.h } : floor0;
   const clamp = makeClamp(floor);
   const draft = data.rooms.some((r) => r._s || r.verified === false);
   const hasMap = data.rooms.some((r) => r.floorId === fid);
@@ -47,7 +50,13 @@ export default function Map() {
   const path = sameFloor ? findPath(me, dest) : null;
   const hits = query ? data.rooms.filter((r) => `${r.name} ${r.type}`.toLowerCase().includes(query.toLowerCase())).slice(0, 8) : [];
   const zoom = (k) => setView((v) => clamp({ ...v, s: v.s * k }));
-  const pick = (rid) => { if (moved.current < 6) setDest(rid); };
+  const focus = (rid) => {
+    const rr = room(rid);
+    if (!rr || rr.floorId !== fid) return;
+    const sh = shapeOf(rr);
+    setView((v) => { const z = Math.max(v.s, 2); return clamp({ s: z, x: sh.x + sh.w / 2 - floor.w / (2 * z), y: sh.y + sh.h / 2 - floor.h / (2 * z) }); });
+  };
+  const pick = (rid) => { if (moved.current < 6) { setDest(rid); focus(rid); } };
 
   const move = (e) => {
     if (!drag.current) return;
@@ -77,11 +86,11 @@ export default function Map() {
         </select>
       </label>
       <input type="search" aria-label="Search destination" placeholder="Search a destination…" value={query} onChange={(e) => setQuery(e.target.value)} />
-      {hits.map((r) => <button key={r.id} className="hit" onClick={() => { setDest(r.id); setQuery(""); }}>{r.name}</button>)}
+      {hits.map((r) => <button key={r.id} className="hit" onClick={() => { setDest(r.id); setQuery(""); focus(r.id); }}>{r.name}</button>)}
       <div className="row">
         <button className="sec" aria-label="Zoom in" onClick={() => zoom(1.4)}>＋</button>
         <button className="sec" aria-label="Zoom out" onClick={() => zoom(0.7)}>－</button>
-        <button className="sec" onClick={() => setView(reset)}>Reset view</button>
+        <button className="sec" onClick={() => setView(reset)}>Full floor view</button>
       </div>
       <div className="lift" role="group" aria-label="Choose floor">
         {data.floors.map((f, i) => <button key={f.id} className={f.id === fid ? "on" : ""} aria-label={f.name} onClick={() => { setFid(f.id); setView(reset); }}>{i === 0 ? "G" : i}</button>)}
@@ -91,6 +100,7 @@ export default function Map() {
         viewBox={`${view.x} ${view.y} ${floor.w / view.s} ${floor.h / view.s}`}
         onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; moved.current = 0; }}
         onPointerMove={move} onPointerUp={() => (drag.current = null)} onPointerLeave={() => (drag.current = null)}>
+        {fid === "f0" ? <FloorPlan rooms={data.rooms.filter((r) => r.floorId === fid)} me={me} dest={dest} onPick={pick} /> : (<>
         {floor.bg.map((b, i) => <rect key={i} className="bgr" x={b.x} y={b.y} width={b.w} height={b.h} />)}
         {data.rooms.filter((r) => r.floorId === fid).map((r) => (
           <g key={r.id} tabIndex="0" role="button" aria-label={r.name}
@@ -100,11 +110,20 @@ export default function Map() {
             <text x={centre(r)[0]} y={centre(r)[1] + 0.8}>{r.name}</text>
           </g>
         ))}
+        </>)}
         {path && <polyline className="route" points={path.map((p) => centre(room(p)).join(",")).join(" ")} />}
         {here?.floorId === fid && marker(here, "You are here", "#e11d48")}
         {there?.floorId === fid && marker(there, "Destination", "#7c3aed")}
       </svg>
-      {there && <div className="card"><h3>{there.name}</h3><p>{there.info}</p>
+      {fid === "f0" && (
+        <ul className="legend" aria-label="Map key">
+          <li><i style={{ background: "#f1ece0" }} />Corridor (approx.)</li><li><i style={{ background: "#dcebd8" }} />Open quadrangle</li>
+          <li><i style={{ background: "#10232a", height: 4 }} />Full-height wall</li><li><i style={{ borderTop: "2px dashed #10232a", height: 0 }} />Low wall, about 5 ft</li>
+          <li><i style={{ background: "repeating-linear-gradient(45deg,#9aa 0 2px,#fff 2px 5px)" }} />Ventilation shaft, open to sky</li><li><i style={{ background: "#e4e4e4", borderStyle: "dashed" }} />Unlabelled / unverified</li>
+        </ul>
+      )}
+      {there && <div className="card"><h3>{there.name}</h3>
+        {!shapeOf(there).ok && <p className="mute">Position unverified: this part of the building is cut off in the sketch.</p>}<p>{there.info}</p>
         {here && there && !sameFloor && <p className="mute">This is on {data.floors.find((f) => f.id === there.floorId)?.name}. Use the stairs or lift.</p>}
         {sameFloor && !path && <p className="mute">No walking route is recorded yet, so only the destination is shown.</p>}</div>}
     </>

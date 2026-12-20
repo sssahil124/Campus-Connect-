@@ -4,3 +4,6 @@ Database LIVE on Supabase (schema, RLS, grants, 53 sample locations applied; ano
 Placeholder: floors 1-4 (no maps), no walking routes (no connections recorded).
 Not implemented: file uploads, combined search across rooms+offices+staff, walking-route connections, floor 1-4 maps. Content editing is implemented (Admin > Content) but not browser-tested.
 Needed from owner: floor count and plans, verified rooms/offices/contacts, rooms 6, 9, 10, 28-31, decision on final web address.
+
+Ground-floor redesign (branch ground-floor-map-redesign): implemented; browser-tested in demo mode (QR link, room select, zoom, pan, floors, bad QR, no overflow on phone). Not tested against the live database in a browser.
+Uncertain: corridor outlines, door positions, which shaft sides have low walls, Rooms 34-41 (cut off in sketch, dashed), Room 41 extent, two unlabelled spaces (above Room 26, beside Ganesh idol), stairs strip beside the stage (not drawn). Admin x/y/w/h edits no longer change the ground floor (geometry is in src/map/ground.js).

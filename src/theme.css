@@ -17,3 +17,24 @@ header nav a.on{box-shadow:inset 0 -3px 0 var(--acc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 label{display:block;margin-top:10px}
 .tag{display:inline-block;margin:0 0 8px}
+/* Ground-floor plan */
+.gp text,.glbl{font-family:inherit;text-anchor:middle;pointer-events:none;fill:#10232a;paint-order:stroke;stroke:#fff;stroke-width:.35px;stroke-linejoin:round}
+.glbl.sub{font-style:italic;fill:#3a6a3f}
+.g-room{cursor:pointer}
+.g-room rect,.g-room ellipse{fill:#fff;stroke:#22343a;stroke-width:.3}
+.g-room:hover rect,.g-room:focus-visible rect{fill:#fff6d6}
+.g-corr{fill:#f1ece0}
+.g-openarea rect{fill:#dcebd8;stroke:none}
+.g-water ellipse{fill:#bcdcf0;stroke:#6aa6c9}
+.g-washroom rect{fill:#e6e1f2}.g-lift rect{fill:#ffe1b8}.g-stairs rect{fill:#ffe1b8}
+.g-office rect{fill:#d8ecea}.g-entrance rect{fill:#f9d9d0}.g-landmark rect{fill:#fde7a6}.g-facility rect{fill:#e9dcc4}
+.g-steps{stroke:#8a5a14!important;stroke-width:.12!important;fill:url(#p-stairs)!important}
+#p-stairs path{stroke:#8a5a14;stroke-width:.14}#p-shaft path{stroke:#6f7f83;stroke-width:.14}
+.g-shaft{stroke:#6f7f83;stroke-width:.25}
+.g-unv rect{stroke-dasharray:.8 .5;fill:#faf7ef}
+.g-unknown rect{fill:#e4e4e4;stroke:#9a9a9a;stroke-width:.25;stroke-dasharray:.8 .5}
+.g-wall{stroke:#10232a;stroke-linecap:round}.g-wall.full{stroke-width:.9}.g-wall.low{stroke-width:.3;stroke-dasharray:1.1 .6}
+.g-open{fill:none;stroke:#2e8b57;stroke-width:.25;stroke-dasharray:.6 .5}
+.g-room.cur rect{stroke:#e11d48;stroke-width:.7}.g-room.dst rect,.g-room.dst ellipse{stroke:#7c3aed;stroke-width:.8;fill:#efe6ff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:8px 0;padding:0;list-style:none}
+.legend i{display:inline-block;width:18px;height:10px;vertical-align:middle;margin-right:5px;border:1px solid #22343a}

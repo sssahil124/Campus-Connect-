@@ -1,6 +1,7 @@
 import data from "./data.js";
 export const room = (id) => data.rooms.find((r) => r.id === id);
-export const centre = (r) => [r.x + r.w / 2, r.y + r.h / 2];
+import { shapeOf } from "./map/ground.js";
+export const centre = (r) => { const s = shapeOf(r); return [s.x + s.w / 2, s.y + s.h / 2]; };
 
 // Shortest path (Dijkstra) over data.links = [{ a: roomId, b: roomId }]
 export function findPath(start, end) {

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import QRCode from "qrcode";
 import data from "../data.js";
 import { supabase } from "../supabase.js";
-import { onTracedPlan } from "../map/ground.js";
+import { onTracedPlan } from "../map/plans.js";
 
 const NUM = ["x", "y", "w", "h"];
 const TABLES = {
@@ -88,14 +88,14 @@ function Panel() {
       <div className="banner">Do not print until the site has its final web address (now {base}).</div>
       {msg && <div className="banner">{msg}</div>}
       <div className="row">
-        <select aria-label="Location" value={loc} onChange={(e) => setLoc(e.target.value)}>{data.rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
+        <select aria-label="Location" value={loc} onChange={(e) => setLoc(e.target.value)}>{data.rooms.filter((r) => !r._plan).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
         <button onClick={() => run(supabase.from("qr_codes").insert({ location_id: loc }))}>Create QR code</button>
       </div>
       <div className="grid">{codes.map((c) => (
         <div className="card" key={c.code}>
           <b>{name(c.location_id)}</b> <span className="tag">{c.active ? "Active" : "Deactivated"}</span>
           <Qr url={`${base}/q/${c.code}`} name={c.code} />
-          <select aria-label="Change location" value={c.location_id} onChange={(e) => run(supabase.from("qr_codes").update({ location_id: e.target.value }).eq("code", c.code))}>{data.rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
+          <select aria-label="Change location" value={c.location_id} onChange={(e) => run(supabase.from("qr_codes").update({ location_id: e.target.value }).eq("code", c.code))}>{data.rooms.filter((r) => !r._plan).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
           <div className="row">
             <button className="sec" onClick={() => run(supabase.from("qr_codes").update({ active: !c.active }).eq("code", c.code))}>{c.active ? "Deactivate" : "Activate"}</button>
             <button className="sec" onClick={async () => { await supabase.from("qr_codes").update({ active: false }).eq("code", c.code); run(supabase.from("qr_codes").insert({ location_id: c.location_id })); }}>Regenerate</button>

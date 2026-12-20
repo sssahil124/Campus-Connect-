@@ -38,3 +38,11 @@ label{display:block;margin-top:10px}
 .g-room.cur rect{stroke:#e11d48;stroke-width:.7}.g-room.dst rect,.g-room.dst ellipse{stroke:#7c3aed;stroke-width:.8;fill:#efe6ff}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:8px 0;padding:0;list-style:none}
 .legend i{display:inline-block;width:18px;height:10px;vertical-align:middle;margin-right:5px;border:1px solid #22343a}
+/* Upper floors */
+.g-study rect{fill:#dcebf9}
+.g-quadup rect{fill:#e9f2e6;stroke:#6f8f72;stroke-width:.3}
+.g-void rect:first-child{fill:#cdd4d5;stroke:#55666a;stroke-width:.3}.g-void rect:last-child{stroke:#55666a;stroke-width:.2;fill:url(#p-shaft)}
+.g-terrace polygon:first-child{fill:#fde8e6;stroke:#b42318;stroke-width:.4}.g-terrace polygon:last-child{stroke:#b42318;stroke-width:.2}
+#p-terrace path{stroke:#d9544b;stroke-width:.25}
+.g-terrace text{fill:#8a1c12;font-weight:700}
+.plan{max-height:78vh;width:100%}

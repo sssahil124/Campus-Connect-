@@ -45,14 +45,3 @@ export const ground = {
   // The four corner openings into the quadrangle.
   openings: [R(318, 835, 350, 885), R(1635, 835, 1668, 885), R(318, 1520, 350, 1565), R(1635, 1510, 1668, 1575)],
 };
-
-const SY = ground.h / 108;
-const WING_X = u(1750);
-export const onTracedPlan = (id, floorId) => floorId === "f0" && !!ground.rooms[id]; // old database coordinates used a 100 x 108 space
-export function shapeOf(r) {
-  const g = r.floorId === "f0" && ground.rooms[r.id];
-  if (g) return { ...g, src: ground.partial.includes(r.id) ? "partial" : "sketch" };
-  const s = { x: Number(r.x) || 0, y: (Number(r.y) || 0) * SY, w: Number(r.w) || 3, h: (Number(r.h) || 3) * SY, src: "database" };
-  if (r.floorId === "f0" && ground.rightWing.includes(r.id)) { s.x = WING_X; s.w = +(100 - WING_X).toFixed(2); }
-  return s;
-}

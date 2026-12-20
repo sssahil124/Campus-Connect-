@@ -7,3 +7,7 @@ Needed from owner: floor count and plans, verified rooms/offices/contacts, rooms
 
 Ground-floor redesign (branch ground-floor-map-redesign): implemented. Tested in a browser: map, room select, zoom, pan, floors, QR link, no phone overflow (demo mode); QR lookup for the live Room 3 code and the Admin editor with a SIMULATED Supabase (not the live service). Live DB checked by SQL only: Room 3 code (76c8a62bacbe, active) resolves to r3 for the anon role. No database changes were made.
 Uncertain: corridor outlines, door positions, which shaft sides have low walls, Rooms 34-41 (cut off in sketch, dashed), Room 41 extent, two unlabelled spaces (above Room 26, beside Ganesh idol), stairs strip beside the stage (not drawn). Admin x/y/w/h edits no longer change the ground floor (geometry is in src/map/ground.js).
+
+Five-floor maps (branch five-floor-maps): implemented from the PDF. Tested in a browser (simulated Supabase): six floors render, cross-floor search, room click, zoom, pan, reset, QR for the existing Room 3 code, unknown QR error, admin editor, admin QR list excludes upper-floor rooms. NOT tested: live Supabase in a browser, real admin login, real devices.
+Upper-floor rooms are not in the database, so QR codes cannot be created for them until supabase/seed_upper_floors.sql is reviewed and run. No database change was made.
+Uncertain: see UNCERTAIN list in CAMPUS_CONNECT_CONTEXT.md.

@@ -6,12 +6,14 @@ import QrCodes from "./pages/QrCodes.jsx";
 import Feedback from "./pages/Feedback.jsx";
 import Admin from "./pages/Admin.jsx";
 import { hydrate } from "./supabase.js";
+import { mergePlans } from "./map/plans.js";
 import "./index.css";
 import "./theme.css";
 
 const links = [["/", "Home"], ["/map", "Map"], ["/offices", "Offices & Help"], ["/directory", "Directory"], ["/resources", "Resources"], ["/events", "Events"], ["/feedback", "Feedback"], ["/admin", "Admin"]];
 
-hydrate().catch(() => {}).finally(() =>
+hydrate().catch(() => {}).finally(() => {
+  mergePlans();
   createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <header>
@@ -34,5 +36,5 @@ hydrate().catch(() => {}).finally(() =>
         </Routes>
       </main>
     </BrowserRouter>
-  )
-);
+  );
+});

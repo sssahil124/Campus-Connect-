@@ -24,3 +24,8 @@
 ## 0.5.1 (branch ground-floor-map-redesign)
 - Admin: coordinates (x, y, w, h) are hidden for rooms on the traced ground-floor plan, with a notice that their shape lives in src/map/ground.js; saving no longer sends coordinates for them. Rooms without traced shapes keep working coordinate fields. Location rows show "Shape: traced plan" or "Position: approximate".
 - Right wing: Room 41 redrawn as partly visible (amber dashed). Rooms 34-40 use the traced column edge with vertical positions inherited from old database coordinates (grey dashed). Info card states where each position comes from.
+
+## 0.6.0 (branch five-floor-maps, from ground-floor-map-redesign @ 75be2a0, tag checkpoint-before-five-floors)
+- Floors 1-5 traced from the PDF: src/map/first.js ... fifth.js, built with src/map/util.js. Registry and shape lookup: src/map/plans.js. Renderer: src/map/FloorPlan.jsx (now takes any plan). Ground floor geometry unchanged.
+- Map page: six floors, search across all floors (jumps to the room's floor), QR opens the right floor, per-floor map key and notes.
+- Floors 1-5 rooms exist only in the app for now (merged in the browser). supabase/seed_upper_floors.sql is generated but NOT applied.

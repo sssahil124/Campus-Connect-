@@ -6,6 +6,11 @@ import FloorPlan from "../map/FloorPlan.jsx";
 import { ground, shapeOf } from "../map/ground.js";
 import { room, centre, findPath } from "../route.js";
 
+const SRC = {
+  sketch: "Position traced from the sketch.",
+  partial: "Only partly visible in the sketch (cut off at the right edge). Position is approximate.",
+  database: "Approximate position inherited from older database coordinates. Not traced from the sketch.",
+};
 const reset = { s: 1, x: 0, y: 0 };
 const makeClamp = (floor) => (v) => {
   const s = Math.max(1, Math.min(6, v.s));
@@ -119,11 +124,12 @@ export default function Map() {
         <ul className="legend" aria-label="Map key">
           <li><i style={{ background: "#f1ece0" }} />Corridor (approx.)</li><li><i style={{ background: "#dcebd8" }} />Open quadrangle</li>
           <li><i style={{ background: "#10232a", height: 4 }} />Full-height wall</li><li><i style={{ borderTop: "2px dashed #10232a", height: 0 }} />Low wall, about 5 ft</li>
-          <li><i style={{ background: "repeating-linear-gradient(45deg,#9aa 0 2px,#fff 2px 5px)" }} />Ventilation shaft, open to sky</li><li><i style={{ background: "#e4e4e4", borderStyle: "dashed" }} />Unlabelled / unverified</li>
+          <li><i style={{ background: "repeating-linear-gradient(45deg,#9aa 0 2px,#fff 2px 5px)" }} />Ventilation shaft, open to sky</li><li><i style={{ background: "#e4e4e4", borderStyle: "dashed" }} />Unlabelled space</li>
+          <li><i style={{ background: "#fff8e6", borderStyle: "dashed", borderColor: "#b7791f" }} />Partly visible in sketch</li><li><i style={{ background: "#f0f0f0", borderStyle: "dashed", borderColor: "#777" }} />Approximate (old database position)</li>
         </ul>
       )}
       {there && <div className="card"><h3>{there.name}</h3>
-        {!shapeOf(there).ok && <p className="mute">Position unverified: this part of the building is cut off in the sketch.</p>}<p>{there.info}</p>
+        {there.floorId === "f0" && <p className="mute">{SRC[shapeOf(there).src]}</p>}<p>{there.info}</p>
         {here && there && !sameFloor && <p className="mute">This is on {data.floors.find((f) => f.id === there.floorId)?.name}. Use the stairs or lift.</p>}
         {sameFloor && !path && <p className="mute">No walking route is recorded yet, so only the destination is shown.</p>}</div>}
     </>

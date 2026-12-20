@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import QRCode from "qrcode";
 import data from "../data.js";
 import { supabase } from "../supabase.js";
+import { onTracedPlan } from "../map/ground.js";
 
 const NUM = ["x", "y", "w", "h"];
 const TABLES = {
@@ -16,6 +17,9 @@ const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g
 function Editor() {
   const [t, setT] = useState("offices"), [rows, setRows] = useState([]), [edit, setEdit] = useState(null), [del, setDel] = useState(null), [msg, setMsg] = useState("");
   const cfg = TABLES[t];
+  // Ground-floor rooms on the traced plan get their shape from src/map/ground.js, so x, y, w, h would do nothing.
+  const traced = (row) => t === "locations" && onTracedPlan(row.id, row.floor_id);
+  const fieldsOf = (row) => (traced(row) ? cfg.fields.filter((k) => !NUM.includes(k)) : cfg.fields);
   const load = useCallback(async () => {
     const { data: d, error } = await supabase.from(t).select("*").order(TABLES[t].title);
     setRows(d || []); setMsg(error ? error.message : "");
@@ -24,7 +28,7 @@ function Editor() {
   const blank = () => setEdit({ _new: true, verified: false, ...(t === "locations" ? { floor_id: "f0", type: "Room" } : {}) });
   const save = async () => {
     const row = {};
-    cfg.fields.forEach((k) => { const v = edit[k]; row[k] = NUM.includes(k) ? (v === "" || v == null ? null : Number(v)) : v ?? null; });
+    fieldsOf(edit).forEach((k) => { const v = edit[k]; row[k] = NUM.includes(k) ? (v === "" || v == null ? null : Number(v)) : v ?? null; });
     row.verified = !!edit.verified;
     const q = edit._new
       ? supabase.from(t).insert(t === "staff" ? row : { ...row, id: `${slug(row[cfg.title] || "item")}-${Math.random().toString(36).slice(2, 6)}` })
@@ -40,13 +44,16 @@ function Editor() {
       {msg && <div className="banner">{msg}</div>}
       {edit ? (
         <div className="card">
-          {cfg.fields.map((k) => <label key={k}>{k}<input type={NUM.includes(k) ? "number" : "text"} step="any" value={edit[k] ?? ""} onChange={(e) => setEdit({ ...edit, [k]: e.target.value })} /></label>)}
+          {t === "locations" && (traced(edit)
+            ? <div className="banner">This room’s shape and position come from the traced plan in <code>src/map/ground.js</code>, so coordinates are not editable here. To move it, edit that file, commit and redeploy.</div>
+            : <p className="mute">x, y, w, h place this room on the map. It is drawn as an approximate position until it is added to the traced plan.</p>)}
+          {fieldsOf(edit).map((k) => <label key={k}>{k}<input type={NUM.includes(k) ? "number" : "text"} step="any" value={edit[k] ?? ""} onChange={(e) => setEdit({ ...edit, [k]: e.target.value })} /></label>)}
           <label><input type="checkbox" checked={!!edit.verified} onChange={(e) => setEdit({ ...edit, verified: e.target.checked })} /> Verified (checked and correct)</label>
           <div className="row"><button onClick={save} disabled={!edit[cfg.title]}>Save</button><button className="sec" onClick={() => setEdit(null)}>Cancel</button></div>
         </div>
       ) : <button onClick={blank}>Add new</button>}
       <div className="grid">{rows.map((r) => (
-        <div className="card" key={r.id}><b>{r[cfg.title]}</b> <span className="tag">{r.verified ? "Verified" : "Unverified"}</span>
+        <div className="card" key={r.id}><b>{r[cfg.title]}</b> <span className="tag">{r.verified ? "Verified" : "Unverified"}</span>{t === "locations" && <span className="tag">{traced(r) ? "Shape: traced plan" : "Position: approximate"}</span>}
           <div className="row"><button className="sec" onClick={() => setEdit(r)}>Edit</button>
             {del === r.id ? <button onClick={() => remove(r.id)}>Confirm delete</button> : <button className="sec" onClick={() => setDel(r.id)}>Delete</button>}</div></div>))}</div>
       {!rows.length && <p className="mute">Nothing here yet.</p>}

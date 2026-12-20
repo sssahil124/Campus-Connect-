@@ -31,7 +31,7 @@ label{display:block;margin-top:10px}
 .g-steps{stroke:#8a5a14!important;stroke-width:.12!important;fill:url(#p-stairs)!important}
 #p-stairs path{stroke:#8a5a14;stroke-width:.14}#p-shaft path{stroke:#6f7f83;stroke-width:.14}
 .g-shaft{stroke:#6f7f83;stroke-width:.25}
-.g-unv rect{stroke-dasharray:.8 .5;fill:#faf7ef}
+.g-part rect{stroke:#b7791f;stroke-dasharray:.8 .5;fill:#fff8e6}.g-db rect{stroke:#777;stroke-dasharray:.5 .5;fill:#f0f0f0}
 .g-unknown rect{fill:#e4e4e4;stroke:#9a9a9a;stroke-width:.25;stroke-dasharray:.8 .5}
 .g-wall{stroke:#10232a;stroke-linecap:round}.g-wall.full{stroke-width:.9}.g-wall.low{stroke-width:.3;stroke-dasharray:1.1 .6}
 .g-open{fill:none;stroke:#2e8b57;stroke-width:.25;stroke-dasharray:.6 .5}

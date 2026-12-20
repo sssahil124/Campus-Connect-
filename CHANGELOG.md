@@ -20,3 +20,7 @@
 - Ground floor redrawn from the sketch: src/map/ground.js (geometry) + src/map/FloorPlan.jsx (renderer). Names, info and QR codes still come from the database; no database changes.
 - Layers: corridors (approx.), quadrangle with full-height vs low (~5 ft) walls and four corner openings, ventilation shafts, lifts, stairs, washrooms, stage, entrance hall, Ganesh idol, pond. Unlabelled spaces shown grey "?".
 - Tap a room: zooms to it and opens its info. "Full floor view" button. Map key added.
+
+## 0.5.1 (branch ground-floor-map-redesign)
+- Admin: coordinates (x, y, w, h) are hidden for rooms on the traced ground-floor plan, with a notice that their shape lives in src/map/ground.js; saving no longer sends coordinates for them. Rooms without traced shapes keep working coordinate fields. Location rows show "Shape: traced plan" or "Position: approximate".
+- Right wing: Room 41 redrawn as partly visible (amber dashed). Rooms 34-40 use the traced column edge with vertical positions inherited from old database coordinates (grey dashed). Info card states where each position comes from.

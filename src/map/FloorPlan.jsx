@@ -10,7 +10,7 @@ function Room({ r, me, dest, onPick }) {
   const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
   const big = k === "openarea" || k === "water";
   const fs = big ? 2.6 : Math.max(0.9, Math.min(1.9, s.w / (Math.max(t.length, 1) * 0.65), s.h * 0.55));
-  const cls = `g-room g-${k}${s.ok ? "" : " g-unv"}${r.id === me ? " cur" : ""}${r.id === dest ? " dst" : ""}`;
+  const cls = `g-room g-${k}${s.src === "sketch" ? "" : s.src === "partial" ? " g-part" : " g-db"}${r.id === me ? " cur" : ""}${r.id === dest ? " dst" : ""}`;
   const outer = r.name === "Main Entrance" ? "Main Entrance" : r.id === "ganesh" ? "Ganesh idol" : null;
   return (
     <g className={cls} tabIndex="0" role="button" aria-label={r.name} onClick={() => onPick(r.id)} onKeyDown={(e) => e.key === "Enter" && onPick(r.id)}>

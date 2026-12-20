@@ -8,3 +8,4 @@
 - Admin = row in profiles with is_admin; set manually in SQL. Frontend uses anon key only.
 - Floors 1-4 are placeholders until plans arrive.
 - Ground-floor shape lives in src/map/ground.js (sketch pixels -> units), keyed by location id; database supplies names/info/QR.
+- Editing ground-floor room shapes: edit src/map/ground.js (sketch pixels; R(x1,y1,x2,y2)), commit, redeploy. Admin cannot edit coordinates of traced rooms (it hides x,y,w,h for them). Rooms 34-40 are approximate (column edge traced, vertical position inherited); r41 partial.
